@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-28T00:42:34Z",
- "scanned": 1734,
+ "generated": "2026-12-01T00:42:36Z",
+ "scanned": 1741,
  "failed": 0,
  "posts": [
   {
@@ -67,6 +67,12 @@
    "url": "/2026/08/10/freelance-platforms-comparison/",
    "title": "이랜서·프리누리·위시켓·프리모아 비교: 프로젝트와 기술자 생태계의 차이",
    "date": "2026-08-10",
+   "views": 6
+  },
+  {
+   "url": "/2026/08/11/jotso-net-architecture-public-data-product/",
+   "title": "공공데이터 한 줄로 연봉을 역산한다 — 좋소판별기(jotso.net) 구조 분해",
+   "date": "2026-08-11",
    "views": 6
   },
   {
@@ -139,12 +145,6 @@
    "url": "/2026/08/04/graphify-knowledge-graph-rag/",
    "title": "Graphify 소개 — 코드베이스를 질의 가능한 지식 그래프로 바꾸는 Graph RAG",
    "date": "2026-08-04",
-   "views": 4
-  },
-  {
-   "url": "/2026/08/11/jotso-net-architecture-public-data-product/",
-   "title": "공공데이터 한 줄로 연봉을 역산한다 — 좋소판별기(jotso.net) 구조 분해",
-   "date": "2026-08-11",
    "views": 4
   },
   {
