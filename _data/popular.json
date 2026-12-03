@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-02T00:42:35Z",
- "scanned": 1744,
+ "generated": "2026-12-03T00:42:35Z",
+ "scanned": 1745,
  "failed": 0,
  "posts": [
   {
@@ -52,6 +52,12 @@
    "views": 7
   },
   {
+   "url": "/2026/08/11/jotso-net-architecture-public-data-product/",
+   "title": "공공데이터 한 줄로 연봉을 역산한다 — 좋소판별기(jotso.net) 구조 분해",
+   "date": "2026-08-11",
+   "views": 7
+  },
+  {
    "url": "/2026/08/13/incidents-between-layers-which-doc/",
    "title": "사고는 층과 층 사이에서 난다 — 홈랩 K3s 장애를 '어느 문서를 안 읽었나'로 분류했다",
    "date": "2026-08-13",
@@ -67,12 +73,6 @@
    "url": "/2026/08/10/freelance-platforms-comparison/",
    "title": "이랜서·프리누리·위시켓·프리모아 비교: 프로젝트와 기술자 생태계의 차이",
    "date": "2026-08-10",
-   "views": 6
-  },
-  {
-   "url": "/2026/08/11/jotso-net-architecture-public-data-product/",
-   "title": "공공데이터 한 줄로 연봉을 역산한다 — 좋소판별기(jotso.net) 구조 분해",
-   "date": "2026-08-11",
    "views": 6
   },
   {
@@ -97,6 +97,12 @@
    "url": "/2026/06/10/spring-boot-db-connection-pool-hikaricp-deep-dive/",
    "title": "*백엔드 개발자가 알아야 할 *DB Connection Pool* — Spring Boot + HikariCP *11 가지 설정의 *진짜 의미*, *Pool sizing 계산 공식*, *Connection Leak 진단법*, 실전 *postmortem 4 건* 까지*",
    "date": "2026-06-10",
+   "views": 5
+  },
+  {
+   "url": "/2026/08/24/ralphthon-arc-what-actually-survived/",
+   "title": "랄프톤의 발전 방향 — 질문은 위로 올라갔는데, 코드는 어디에 남았나",
+   "date": "2026-08-24",
    "views": 5
   },
   {
@@ -160,12 +166,6 @@
    "views": 4
   },
   {
-   "url": "/2026/08/24/ralphthon-arc-what-actually-survived/",
-   "title": "랄프톤의 발전 방향 — 질문은 위로 올라갔는데, 코드는 어디에 남았나",
-   "date": "2026-08-24",
-   "views": 4
-  },
-  {
    "url": "/2026/09/01/async-pool-isolation-then-leaving-async/",
    "title": "@Async 를 튜닝하다가 @Async 를 떠난 78분 — settlement 의 ThreadPoolTaskExecutor 이력",
    "date": "2026-09-01",
@@ -187,6 +187,12 @@
    "url": "/2026/09/28/ai-model-tier-list-meme-trends/",
    "title": "\"구글 전용 랭크가 따로 생겼다\" — AI 모델 티어표 밈으로 읽는 2026년 9월 트렌드",
    "date": "2026-09-28",
+   "views": 4
+  },
+  {
+   "url": "/2026/10/15/network-administrator-cert-2026-2027-schedule-study/",
+   "title": "네트워크관리사 2026~2027 시험 일정과 공부 방법 — 공식 공고 기준으로 정리",
+   "date": "2026-10-15",
    "views": 4
   },
   {
@@ -295,12 +301,6 @@
    "url": "/2026/08/02/havruta-skill-design/",
    "title": "하브루타 스킬을 만들고 나서 원전을 읽었다 — 내가 빠뜨린 세 번째 파트너",
    "date": "2026-08-02",
-   "views": 3
-  },
-  {
-   "url": "/2026/08/09/bank-eai-mci-fep-jex-spring-architecture/",
-   "title": "은행 EAI·MCI·FEP의 역할과 현대화: 4대 은행 공개자료의 한계, JEX와 Spring의 설계 비교",
-   "date": "2026-08-09",
    "views": 3
   }
  ]
