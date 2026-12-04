@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-03T00:42:35Z",
- "scanned": 1745,
+ "generated": "2026-12-04T00:42:35Z",
+ "scanned": 1746,
  "failed": 0,
  "posts": [
   {
@@ -88,6 +88,12 @@
    "views": 6
   },
   {
+   "url": "/2026/10/15/network-administrator-cert-2026-2027-schedule-study/",
+   "title": "네트워크관리사 2026~2027 시험 일정과 공부 방법 — 공식 공고 기준으로 정리",
+   "date": "2026-10-15",
+   "views": 6
+  },
+  {
    "url": "/2026/10/28/settlement-order-service-order-payment-flow/",
    "title": "정산 플랫폼 order-service 해부 — 주문·결제 프로세스와 구조",
    "date": "2026-10-28",
@@ -97,6 +103,12 @@
    "url": "/2026/06/10/spring-boot-db-connection-pool-hikaricp-deep-dive/",
    "title": "*백엔드 개발자가 알아야 할 *DB Connection Pool* — Spring Boot + HikariCP *11 가지 설정의 *진짜 의미*, *Pool sizing 계산 공식*, *Connection Leak 진단법*, 실전 *postmortem 4 건* 까지*",
    "date": "2026-06-10",
+   "views": 5
+  },
+  {
+   "url": "/2026/07/23/multi-agent-system-design-principles/",
+   "title": "멀티에이전트 시스템 설계 원칙 13가지 — 에이전트의 '집합'이 아니라 '아키텍처'다",
+   "date": "2026-07-23",
    "views": 5
   },
   {
@@ -127,12 +139,6 @@
    "url": "/2026/07/11/agent-self-improvement-registry-acp-harness/",
    "title": "스스로 나아지는 에이전트 — *Registry · ACP · Harness* 세 기둥 과 되먹임 루프",
    "date": "2026-07-11",
-   "views": 4
-  },
-  {
-   "url": "/2026/07/23/multi-agent-system-design-principles/",
-   "title": "멀티에이전트 시스템 설계 원칙 13가지 — 에이전트의 '집합'이 아니라 '아키텍처'다",
-   "date": "2026-07-23",
    "views": 4
   },
   {
@@ -187,12 +193,6 @@
    "url": "/2026/09/28/ai-model-tier-list-meme-trends/",
    "title": "\"구글 전용 랭크가 따로 생겼다\" — AI 모델 티어표 밈으로 읽는 2026년 9월 트렌드",
    "date": "2026-09-28",
-   "views": 4
-  },
-  {
-   "url": "/2026/10/15/network-administrator-cert-2026-2027-schedule-study/",
-   "title": "네트워크관리사 2026~2027 시험 일정과 공부 방법 — 공식 공고 기준으로 정리",
-   "date": "2026-10-15",
    "views": 4
   },
   {
