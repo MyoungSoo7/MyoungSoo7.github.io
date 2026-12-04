@@ -63,4 +63,4 @@ LLM에서 오픈 웨이트는 주로 비용과 커스터마이징의 문제였�
 - Holzschuh, B., Diaconu, C., Dreze, Y., Serrano, L. et al. (Mistral AI). *Crashtral: A Foundation Model for Full-Vehicle Crash Simulation*. arXiv:2612.04257, 2026-12-02. <https://arxiv.org/abs/2612.04257> (HTML: <https://arxiv.org/html/2612.04257v1>)
 - Dotson, K. "Mistral introduces Crashtral to bring physics AI simulations to automotive engineering." SiliconANGLE, 2026-12-03. <https://siliconangle.com/2026/12/03/mistral-introduces-crashtral-to-bring-physics-ai-simulations-to-automotive-engineering/>
 - Mistral AI 공식 발표 페이지(논문에 기재된 웹페이지): <https://mistral.ai/news/mistral-crash-dynamics>
-- OpenRadioss (Altair, 오픈소스 explicit 솔버): <https://github.com/OpenRadioss/OpenRadioss>
+- OpenRadioss (Altair, 오픈소스 explicit 솔버): <https://openradioss.org/>
