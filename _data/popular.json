@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-04T00:42:35Z",
- "scanned": 1746,
+ "generated": "2026-12-05T00:42:39Z",
+ "scanned": 1754,
  "failed": 0,
  "posts": [
   {
@@ -214,9 +214,21 @@
    "views": 4
   },
   {
+   "url": "/2026/05/03/auto-trading-system/",
+   "title": "자동 주식매매 시스템 — KIS API + 이동평균선/RSI 전략",
+   "date": "2026-05-03",
+   "views": 3
+  },
+  {
    "url": "/2026/05/04/coding-test-patterns/",
    "title": "코딩 테스트 핵심 패턴 10선 (Java) — 템플릿 + 예제 + 복잡도",
    "date": "2026-05-04",
+   "views": 3
+  },
+  {
+   "url": "/2026/05/13/kubernetes-day5-observability/",
+   "title": "쿠버네티스 5일차 — 모니터링 + 로깅 (Prometheus / Grafana / Loki)",
+   "date": "2026-05-13",
    "views": 3
   },
   {
@@ -289,18 +301,6 @@
    "url": "/2026/08/01/havruta-30-rounds-ai-productivity-measurement/",
    "title": "AI 둘을 30라운드 붙여봤다 — '잘 쓴다'는 말이 측정되지 않는 이유",
    "date": "2026-08-01",
-   "views": 3
-  },
-  {
-   "url": "/2026/08/02/website-builder-saas-moat-moved/",
-   "title": "웹빌더의 해자는 빌더에 없다 — Wix·아임웹을 AI 토론에 걸었더니, 토론이 놓친 게 더 중요했다",
-   "date": "2026-08-02",
-   "views": 3
-  },
-  {
-   "url": "/2026/08/02/havruta-skill-design/",
-   "title": "하브루타 스킬을 만들고 나서 원전을 읽었다 — 내가 빠뜨린 세 번째 파트너",
-   "date": "2026-08-02",
    "views": 3
   }
  ]
