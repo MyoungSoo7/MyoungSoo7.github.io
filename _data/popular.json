@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-10T00:42:40Z",
- "scanned": 1774,
+ "generated": "2026-12-12T00:42:42Z",
+ "scanned": 1783,
  "failed": 0,
  "posts": [
   {
@@ -34,6 +34,12 @@
    "views": 10
   },
   {
+   "url": "/2026/10/15/network-administrator-cert-2026-2027-schedule-study/",
+   "title": "네트워크관리사 2026~2027 시험 일정과 공부 방법 — 공식 공고 기준으로 정리",
+   "date": "2026-10-15",
+   "views": 10
+  },
+  {
    "url": "/2026/08/11/clush-fullstack-jd-analysis/",
    "title": "필수 요건에 LLM이 한 줄도 없다 — 클러쉬 10년차 풀스택 공고, 요건 39개 해부",
    "date": "2026-08-11",
@@ -52,6 +58,12 @@
    "views": 7
   },
   {
+   "url": "/2026/08/10/freelance-platforms-comparison/",
+   "title": "이랜서·프리누리·위시켓·프리모아 비교: 프로젝트와 기술자 생태계의 차이",
+   "date": "2026-08-10",
+   "views": 7
+  },
+  {
    "url": "/2026/08/11/jotso-net-architecture-public-data-product/",
    "title": "공공데이터 한 줄로 연봉을 역산한다 — 좋소판별기(jotso.net) 구조 분해",
    "date": "2026-08-11",
@@ -64,20 +76,8 @@
    "views": 7
   },
   {
-   "url": "/2026/10/15/network-administrator-cert-2026-2027-schedule-study/",
-   "title": "네트워크관리사 2026~2027 시험 일정과 공부 방법 — 공식 공고 기준으로 정리",
-   "date": "2026-10-15",
-   "views": 7
-  },
-  {
    "url": "/2026/08/10/job-platforms-comparison/",
    "title": "잡코리아·사람인·원티드·리멤버 비교: 채용 플랫폼의 전략과 인재 생태계",
-   "date": "2026-08-10",
-   "views": 6
-  },
-  {
-   "url": "/2026/08/10/freelance-platforms-comparison/",
-   "title": "이랜서·프리누리·위시켓·프리모아 비교: 프로젝트와 기술자 생태계의 차이",
    "date": "2026-08-10",
    "views": 6
   },
