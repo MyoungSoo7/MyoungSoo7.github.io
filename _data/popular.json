@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-12T00:42:42Z",
- "scanned": 1783,
+ "generated": "2026-12-14T11:26:38Z",
+ "scanned": 1798,
  "failed": 0,
  "posts": [
   {
@@ -196,6 +196,12 @@
    "views": 4
   },
   {
+   "url": "/2026/10/15/linux-master-level2-2026-2027-schedule-study-guide/",
+   "title": "리눅스마스터 2급 2026~2027 시험일정과 공부 방법 — 2027년 버전 변경까지",
+   "date": "2026-10-15",
+   "views": 4
+  },
+  {
    "url": "/2026/10/16/homelab-platform-layer-usage-and-performance/",
    "title": "앱 밑에 깔린 19개 — 홈랩 K3s 운영 기반의 사용법과 실측 성능",
    "date": "2026-10-16",
@@ -295,12 +301,6 @@
    "url": "/2026/07/24/harness-spec-plan-done-criteria/",
    "title": "하네스의 세 문서 — SPEC.md · PLAN.md · DONE_CRITERIA.md",
    "date": "2026-07-24",
-   "views": 3
-  },
-  {
-   "url": "/2026/08/01/havruta-30-rounds-ai-productivity-measurement/",
-   "title": "AI 둘을 30라운드 붙여봤다 — '잘 쓴다'는 말이 측정되지 않는 이유",
-   "date": "2026-08-01",
    "views": 3
   }
  ]
