@@ -28,9 +28,9 @@ tags: [uv, CPython, freethreading, PEP779, FastAPI, Pydantic, asyncio, AnyIO, �
 | --- | --- | --- |
 | `uv` | 0.13.15 (2026-12-12 릴리스) | uv GitHub 릴리스 노트[3] |
 | CPython | 3.14.11 (GIL) / 3.14.11+freethreaded | `uv python list`, uv 0.13.15 릴리스 노트의 "Add CPython 3.14.11 and 3.15.3"[3] |
-| `fastapi` | 0.168.0 (2026-12-11) | GitHub 릴리스, `pyproject.toml`(`requires-python = ">=3.11"`)[11][12] |
-| `pydantic` | 2.14.4 (2026-11-19) | GitHub 릴리스, PyPI 메타데이터[17][19] |
-| `pydantic-core` | 2.50.5 | PyPI 메타데이터(`pydantic==2.14.4`가 `pydantic-core==2.50.5` 고정)[17][18] |
+| `fastapi` | 0.168.0 (2026-12-11) | GitHub 릴리스, `pyproject.toml`(`requires-python = ">=3.11"`)[11], [12] |
+| `pydantic` | 2.14.4 (2026-11-19) | GitHub 릴리스, PyPI 메타데이터[17], [19] |
+| `pydantic-core` | 2.50.5 | PyPI 메타데이터(`pydantic==2.14.4`가 `pydantic-core==2.50.5` 고정)[17], [18] |
 | `starlette` / `uvicorn` / `anyio` | 1.10.0 / 0.57.0 / 4.16.0 | 프로젝트 `uv.lock` |
 | `uvicorn[standard]` 추가분 | `uvloop 0.24.0`, `httptools 0.9.0`, `watchfiles 1.3.0`, `websockets 17.4` | free-threading venv에 직접 설치해 확인 |
 
@@ -50,7 +50,7 @@ Installed 1 version in 1.13s
  + cpython-3.14.11+freethreaded-linux-x86_64-gnu (python3.14t)
 ```
 
-[사실] uv가 까는 CPython은 파이썬 공식 바이너리가 아니라 Astral의 `python-build-standalone` 배포판이다.[4][23] 그리고 중요한 제약이 문서에 그대로 적혀 있다 — **"사용 가능한 파이썬 버전 목록은 uv 릴리스마다 고정된다(frozen)"**.[2] 실제로 uv 0.13.15의 릴리스 노트에 "CPython 3.14.11과 3.15.3 추가"가 들어 있다.[3] 즉 **새 CPython 패치를 쓰려면 uv부터 올려야 한다.** "pyenv를 지웠더니 런타임 업데이트가 uv 업데이트에 묶였다"는 이 구조는 장점이자 잠금이다. `uv python upgrade 3.12`는 패치 버전만 올리고 마이너는 못 넘긴다.[2]
+[사실] uv가 까는 CPython은 파이썬 공식 바이너리가 아니라 Astral의 `python-build-standalone` 배포판이다.[4], [23] 그리고 중요한 제약이 문서에 그대로 적혀 있다 — **"사용 가능한 파이썬 버전 목록은 uv 릴리스마다 고정된다(frozen)"**.[2] 실제로 uv 0.13.15의 릴리스 노트에 "CPython 3.14.11과 3.15.3 추가"가 들어 있다.[3] 즉 **새 CPython 패치를 쓰려면 uv부터 올려야 한다.** "pyenv를 지웠더니 런타임 업데이트가 uv 업데이트에 묶였다"는 이 구조는 장점이자 잠금이다. `uv python upgrade 3.12`는 패치 버전만 올리고 마이너는 못 넘긴다.[2]
 
 그다음 프로젝트 쪽이다.
 
@@ -91,7 +91,7 @@ PEP이 적어 둔 숫자는 이렇다.[5]
 
 즉 2025년 말에 나온 "3.14는 GC 일시정지가 10분의 1로 줄었다"는 설명은 **3.14.0~3.14.4 한정 이야기**이고, 지금 쓰는 3.14.5+ 에서는 3.13의 세대별 GC로 돌아갔다. 이 글의 측정 환경(3.14.11)도 후자다. free-threading과 메모리를 같이 이야기할 때 이 되돌림을 빼면 계산이 어긋난다.
 
-[사실] 3.15에서 바뀌는 것도 두 개만 짚어 둔다. 3.15는 **PEP 803: free-threaded 빌드용 Stable ABI(`abi3t`)** 를 추가했고[9][10], 같은 문서가 여전히 "버전 전용 ABI인 `cp315t`"를 별도로 언급한다 — **3.15에서도 free-threading은 기본이 아니라 선택 빌드**라는 뜻이다(uv의 버전 목록에도 `3.15.3`과 `3.15.3+freethreaded`가 따로 있다). 그리고 3.15의 macOS 공식 바이너리는 "free-threading 지원을 기본으로 설치"한다.[9]
+[사실] 3.15에서 바뀌는 것도 두 개만 짚어 둔다. 3.15는 **PEP 803: free-threaded 빌드용 Stable ABI(`abi3t`)** 를 추가했고[9], [10], 같은 문서가 여전히 "버전 전용 ABI인 `cp315t`"를 별도로 언급한다 — **3.15에서도 free-threading은 기본이 아니라 선택 빌드**라는 뜻이다(uv의 버전 목록에도 `3.15.3`과 `3.15.3+freethreaded`가 따로 있다). 그리고 3.15의 macOS 공식 바이너리는 "free-threading 지원을 기본으로 설치"한다.[9]
 
 ## 3. FastAPI + Pydantic: 어디로 스레드가 흘러가는가
 
@@ -99,11 +99,15 @@ PEP이 적어 둔 숫자는 이렇다.[5]
 
 > [사실] "When you declare a path operation function with normal `def` instead of `async def`, it runs in an external threadpool that is then awaited, instead of being called directly (as it would block the server)."[13]
 
-코드로 확인하면 경로가 분명하다. `fastapi/routing.py`는 `run_in_threadpool`을 쓰고[14], Starlette의 그 함수는 `anyio.to_thread.run_sync`로 넘긴다. AnyIO의 워커 스레드 기본 상한은 **40**이다 — anyio 4.16.0에서 `current_default_thread_limiter().total_tokens`를 직접 찍어 확인했다(`40`).[15][16]
+코드로 확인하면 경로가 분명하다. `fastapi/routing.py`는 `run_in_threadpool`을 쓰고[14], Starlette의 그 함수는 `anyio.to_thread.run_sync`로 넘긴다. AnyIO의 워커 스레드 기본 상한은 **40**이다 — anyio 4.16.0에서 `current_default_thread_limiter().total_tokens`를 직접 찍어 확인했다(`40`).[15], [16]
 
 [추론] 그래서 free-threading이 바꾸는 것은 정확히 이 지점이다. GIL 빌드에서는 40개 스레드가 있어도 CPU를 쓰는 순간 한 번에 하나씩 돈다. free-threading 빌드에서는 그 40개가 **진짜로** 동시에 돈다. 반대로 `async def` 경로는 스레드풀을 거치지 않고 이벤트 루프 한 스레드에서 돌기 때문에, free-threading이든 아니든 CPU 바운드 코드는 그대로 직렬화된다.
 
-Pydantic 쪽은 상황이 더 단순하다. [사실] `pydantic 2.14.4`는 `pydantic-core==2.50.5`를 고정하고,[17] 그 코어는 Rust로 만들어지며 `cp314t` 휠 15개를 포함한 140개 파일을 배포한다.[18] [사실] pydantic 2.14 릴리스는 "Python 3.9 지원을 끊고 3.15 지원을 추가"했다.[19] [사실] 무료 추적표 기준으로 `pydantic`은 2.11.0, `pydantic-core`는 2.29.0부터 free-threading을 지원한다.[20]
+Pydantic 쪽은 상황이 더 단순하다. [사실] `pydantic 2.14.4`는 `pydantic-core==2.50.5`를 고정하고,[17] 그 코어는 Rust로 만들어지며 `cp314t` 휠 15개를 포함한 140개 파일을 배포한다.[18]
+
+[사실] pydantic 2.14 릴리스는 "Python 3.9 지원을 끊고 3.15 지원을 추가"했다.[19]
+
+[사실] 무료 추적표 기준으로 `pydantic`은 2.11.0, `pydantic-core`는 2.29.0부터 free-threading을 지원한다.[20]
 
 ## 4. 실측: 4 vCPU에서 GIL vs free-threading
 
@@ -157,17 +161,23 @@ Pydantic 쪽은 상황이 더 단순하다. [사실] `pydantic 2.14.4`는 `pydan
 | --- | --- | --- | --- |
 | `--workers N`(프로세스) | 강함(메모리 공유 없음) | 프로세스 수 × 기본 메모리 | 워커 구성의 메모리·처리량은 이 글에서 측정하지 않았다 |
 | free-threading(스레드) | 약함(메모리 공유) | 기본 메모리 +20% 수준 | 동시 4건 3.6배, RSS +21% |
-| 서브인터프리터(PEP 734) | 중간 | 해석기별 초기화 비용 | 3.14에 `concurrent.interpreters`가 표준 라이브러리로 들어왔지만[6][8] 이 글에서 측정하지 않았다 |
+| 서브인터프리터(PEP 734) | 중간 | 해석기별 초기화 비용 | 3.14에 `concurrent.interpreters`가 표준 라이브러리로 들어왔지만[6], [8] 이 글에서 측정하지 않았다 |
 
 ## 6. 도입 전에 확인할 것 — 생태계와 제약
 
-[사실] free-threading 지원은 "인터프리터가 준비됐다"와 "내 의존성이 준비됐다"가 별개다. 커뮤니티 추적표는 확장 모듈을 가진 패키지별 첫 지원 버전을 적어 둔다: `pydantic 2.11.0`, `pydantic-core 2.29.0`, `uvloop 0.22.1`, `httptools 0.8.0`, `uv 0.4.24`, `sqlalchemy 2.0.45`, `cryptography 46.0.0`, `numpy 2.1.0`, `pandas 2.2.3`, `psutil 7.1.2`.[20] 반대로 표에 첫 지원 버전이 **비어 있는** 프로젝트도 여럿이다 — `orjson`, `polars`, `psycopg`, `grpcio`, `spacy`, `protobuf`, `Nuitka` 등.[20] [추론] 휠 자동 추적 사이트[21]와 함께 보면 "내 requirements에 빈칸이 있는지"를 5분 만에 알 수 있다.
+[사실] free-threading 지원은 "인터프리터가 준비됐다"와 "내 의존성이 준비됐다"가 별개다. 커뮤니티 추적표는 확장 모듈을 가진 패키지별 첫 지원 버전을 적어 둔다: `pydantic 2.11.0`, `pydantic-core 2.29.0`, `uvloop 0.22.1`, `httptools 0.8.0`, `uv 0.4.24`, `sqlalchemy 2.0.45`, `cryptography 46.0.0`, `numpy 2.1.0`, `pandas 2.2.3`, `psutil 7.1.2`.[20] 반대로 표에 첫 지원 버전이 **비어 있는** 프로젝트도 여럿이다 — `orjson`, `polars`, `psycopg`, `grpcio`, `spacy`, `protobuf`, `Nuitka` 등.[20]
+
+[추론] 휠 자동 추적 사이트[21]와 함께 보면 "내 requirements에 빈칸이 있는지"를 5분 만에 알 수 있다.
 
 [사실] 이 글에서 실제로 깔린 서버 스택은 전부 free-threading venv에 들어갔다: `uvloop 0.24.0`, `httptools 0.9.0`, `watchfiles 1.3.0`, `websockets 17.4`, `python-dotenv 1.2.4`, `pyyaml 6.0.4`. 추적표의 첫 지원 버전(uvloop 0.22.1, httptools 0.8.0)보다 높은 버전이라 당연한 결과다.
 
-[사실] 알아 둘 기본값 차이도 있다. free-threaded 빌드에서는 `-X context_aware_warnings`와 `thread_inherit_context`가 **기본 true**, GIL 빌드에서는 **기본 false**다.[6] [추론] 경고 필터(`warnings.catch_warnings`)나 `decimal` 컨텍스트에 의존하는 코드가 있다면 두 빌드의 동작이 다를 수 있다 — 이건 성능이 아니라 정확성 문제라 더 조용히 틀린다.
+[사실] 알아 둘 기본값 차이도 있다. free-threaded 빌드에서는 `-X context_aware_warnings`와 `thread_inherit_context`가 **기본 true**, GIL 빌드에서는 **기본 false**다.[6]
 
-[사실] Windows에서 free-threaded용 확장 모듈을 빌드할 때는 이제 빌드 백엔드가 `Py_GIL_DISABLED`를 직접 지정해야 한다(3.14부터 컴파일러가 자동 판별하지 않는다).[6] [추론] 사내에서 C 확장을 직접 빌드한다면 CI 매트릭스에 `314t`를 넣는 것만으로 끝나지 않고 이 매크로를 확인해야 한다.
+[추론] 경고 필터(`warnings.catch_warnings`)나 `decimal` 컨텍스트에 의존하는 코드가 있다면 두 빌드의 동작이 다를 수 있다 — 이건 성능이 아니라 정확성 문제라 더 조용히 틀린다.
+
+[사실] Windows에서 free-threaded용 확장 모듈을 빌드할 때는 이제 빌드 백엔드가 `Py_GIL_DISABLED`를 직접 지정해야 한다(3.14부터 컴파일러가 자동 판별하지 않는다).[6]
+
+[추론] 사내에서 C 확장을 직접 빌드한다면 CI 매트릭스에 `314t`를 넣는 것만으로 끝나지 않고 이 매크로를 확인해야 한다.
 
 ## 7. 이 글의 한계
 
@@ -176,7 +186,7 @@ Pydantic 쪽은 상황이 더 단순하다. [사실] `pydantic 2.14.4`는 `pydan
 - **워커(프로세스) 비교를 하지 않았다.** `--workers 4`로도 병렬성은 얻을 수 있지만, 워커별 RSS와 처리량을 같은 조건에서 재지 못해 표에 넣지 않았다.
 - **시각화(값)가 아니라 CPU 시간을 재지 않았다.** 4건 동시에 걸었을 때 총 CPU 시간이 얼마나 늘었는지(오버헤드)는 측정하지 않았다. free-threading은 공짜가 아니라 "병렬로 도는 대신 조금 더 드는" 구조다.
 - **Pydantic 코어가 검증 중 GIL을 놓는지는 확인하지 못했다.** 검증 자체가 병렬화에 기여하는지는 이 실험으로 분리되지 않는다(본문 부하는 경로 연산 안의 루프다).
-- **서브인터프리터(PEP 734)는 측정하지 않았다.** 표준 라이브러리에 `concurrent.interpreters`가 들어온 것은 사실이지만,[6][8] 서드파티 확장 호환성이 아직 제한적이라는 것이 같은 문서의 서술이다.
+- **서브인터프리터(PEP 734)는 측정하지 않았다.** 표준 라이브러리에 `concurrent.interpreters`가 들어온 것은 사실이지만,[6], [8] 서드파티 확장 호환성이 아직 제한적이라는 것이 같은 문서의 서술이다.
 - **uv의 "pip보다 10~100배"는 벤더 주장**이고, 이 글에서 재현하지 않았다.[1]
 
 ## 정리
@@ -184,7 +194,7 @@ Pydantic 쪽은 상황이 더 단순하다. [사실] `pydantic 2.14.4`는 `pydan
 - **2026년 말의 파이썬 조합은 "도구가 런타임까지 고르는" 형태로 굳었다.** `uv python install 3.14t` → `.python-version`에 `3.14t` → `uv sync`. 잠금 파일은 한 벌, 휠 선택은 sync 시점. 이 경로는 문서상 문법이고, 이 글에서 실제로 끝까지 돌아갔다.
 - **free-threading은 만능 가속기가 아니라 "동기 코드용 병렬화 스위치"다.** `def` 경로 4건 동시 0.406 → 0.113초(3.6배), `async def` 경로는 변화 없음. 이 비대칭이 이 조합을 쓸지 말지를 정한다.
 - **값은 메모리로 낸다.** 같은 앱 RSS +21%(50.3 → 60.3~61.3MB). PEP 779가 목표로 적은 20%와 같은 크기다.
-- **문서의 최신성을 먼저 확인하라.** 3.14의 증분 GC는 3.14.5에서 3.13의 세대별 GC로 **되돌려졌고**,[6] free-threading은 3.15에서도 여전히 선택 빌드다(`cp315t`, `abi3t`).[9][10] 2025년 말~2026년 초 글을 그대로 인용하면 이 두 지점에서 틀린다.
+- **문서의 최신성을 먼저 확인하라.** 3.14의 증분 GC는 3.14.5에서 3.13의 세대별 GC로 **되돌려졌고**,[6] free-threading은 3.15에서도 여전히 선택 빌드다(`cp315t`, `abi3t`).[9], [10] 2025년 말~2026년 초 글을 그대로 인용하면 이 두 지점에서 틀린다.
 - **도입 체크리스트**: ① `requirements`의 C 확장이 `cp314t` 휠을 내는가(추적표[20]·휠 추적[21]) ② CPU 바운드가 `def`/`to_thread` 경로에 있는가 ③ 컨테이너 메모리 한도에 +20% 여유가 있는가 ④ 경고 필터·스레드 컨텍스트 기본값 차이를 감당할 수 있는가.
 
 ## References
