@@ -23,14 +23,14 @@ tags: [WAG, OAuth, MCP, 에이전트보안, IETF, WIMSE, ClaudeTag, ClaudeManage
 
 ## 1. 링크에 실제로 적힌 것
 
-사용자가 보낸 링크는 단일 공지가 아니라 **2026-12-08자 베타 체인지로그 묶음**이다. WAG가 첫 항목이고, 아래에 여섯 개가 더 붙어 있다. 먼저 페이지 구조부터 정확히 두자.
+사용자가 보낸 링크는 단일 공지가 아니라 **2026-12-08자 베타 체인지로그 묶음**이다. 여섯 항목 중 WAG가 맨 위에 있고, 나머지 다섯 개가 뒤따른다. 먼저 페이지 구조부터 정확히 두자.
 
 | 위치 | 내용 |
 | --- | --- |
 | 페이지 제목 | Workload Authorization Grant is now available in beta |
 | 날짜 표기 | Beta · Dec 8, 2026 |
 | 부제 | "Give each agent in Claude Tag its own short-lived credential for your systems, in place of a shared API key." |
-| 본문 1 | "each agent its own short-lived credential through Workload Authorization Grant (WAG), an open standard built on OAuth, so you can trace each agent across your systems and cut off a single agent without replacing a shared key." |
+| 본문 1 | "You can now give each agent its own short-lived credential through Workload Authorization Grant (WAG), an open standard built on OAuth, so you can trace each agent across your systems and cut off a single agent without replacing a shared key." |
 | 시작 방법 | "Connect your OAuth authorization server in Claude Tag under Admin settings > Claude Tag > Federated agent access to start." |
 | 베타 범위 | "public beta for Claude Tag and in private beta for Claude Managed Agents, where you can request access." |
 
@@ -68,7 +68,7 @@ WAG의 답은 **에이전트별 신분 + 신뢰 등록은 한 번**이다. 관�
 | 유형 | Active Internet-Draft (**individual**) | Datatracker |
 | 게시 | 2026-11-02, 만료 2027-05-06 | 초안 표지 |
 | Intended status | Informational | 초안 표지 |
-| 저자 | P. Carleton, Ed.(Anthropic) · N. Steele(OpenAI) · A. Parecki(Okta) · A. Schwenk Schuster(Defakto Security) · B. Campbell(Ping Identity) | 초안 표지 |
+| 저자 | P. Carleton, Ed.(Anthropic) · N. Steele(OpenAI) · A. Parecki(Okta) · A. Schwenkschuster(Defakto Security) · B. Campbell(Ping Identity) | 초안 표지·Datatracker |
 | 채택 상태 | IETF WIMSE WG 채택 콜 진행 중(2026-11-30 개시, 12-21 마감) | WIMSE 메일링리스트 |
 
 Datatracker는 이 문서에 대해 "This I-D is not endorsed by the IETF and has no formal standing in the IETF standards process"라고 명시한다. 초안의 「Note to Readers」는 더 분명하다.
@@ -83,23 +83,17 @@ MCP 쪽에도 실험 규격이 있다. `modelcontextprotocol/ext-auth` 저장소
 
 ## 4. 흐름과 토큰
 
-초안 §3의 3단계를 우리말로 옮기면 이렇다.
+초안 §3의 3단계를 시간 순서로 펼치면 이렇다. 핵심은 1번이 평생 한 번이고, 2번은 AS·RS 어디에도 통보되지 않으며, 3번이 호출마다 반복된다는 점이다.
 
-```
- Workload Identity                     Authorization     Resource
-     Provider        Agent             Server (AS)       Server (RS)
-         |             |                    |                |
-(1)  [관리자가 AS에 Workload Identity Provider를 1회 등록]
-         |             |                    |                |
-(2)  [플랫폼이 에이전트 생성 — AS·RS에 아무것도 보내지 않음]
-         |             |                    |                |
-(3)      |-- WAG ----->|                    |                |
-         |             |-- POST /token ---->|                |
-         |             |   grant_type=jwt-bearer             |
-         |             |   assertion=<WAG>   |                |
-         |             |   resource=<RS>     |                |
-         |             |<-- access token ----|                |
-         |             |-- 요청 + access token --------------->|
+```text
+1) 관리자  → AS   Workload Identity Provider 1회 등록 (issuer URL + 키)
+2) 플랫폼  →      에이전트 생성, Agent Identifier 부여 (AS/RS에 아무것도 안 보냄)
+3) 에이전트 → AS   POST /token
+                   grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer
+                   assertion=<WAG, typ=oauth-wag+jwt>
+                   resource=<보호 리소스>
+4) AS      → 에이전트  access token (스코프 제한, 리프레시 토큰 없음)
+5) 에이전트 → RS   요청 + access token
 ```
 
 에이전트 식별자는 `sub` 클레임에 실린다. 초안은 이 값이 **불투명하고 재사용되지 않아야** 한다고 못 박는다("MUST NOT be reassigned to a different Agent"). 그리고 AS는 기록을 `sub` 단독이 아니라 **등록된 Provider + `sub` 조합**으로 묶어야 한다고 요구한다. 뒤에서 보겠지만, Claude Tag 구현은 이 자리에 `wimse://` URI를 넣는다.
@@ -159,9 +153,9 @@ grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer
 
 > "Workload Identity Providers under a shared issuer identifier share its keys, so the claim that tells them apart is only as trustworthy as the party signing for all of them."
 
-## 6. 초안과 구현이 어긋나는 네 곳
+## 6. 초안과 구현이 어긋나는 지점들
 
-문서를 나란히 놓으면 규격과 구현의 간극이 보인다. 규격 위반이라 단정할 수는 없지만(초안이 "MAY"로 열어 둔 것도 있다), **구현하려는 쪽은 둘 다 읽어야 하는** 지점들이다.
+문서를 나란히 놓으면 규격과 구현의 간극이 보인다. **네 가지 형식 차이**와 **두 가지 미결 쟁점**이다. 규격 위반이라 단정할 수는 없지만(초안이 "MAY"로 열어 둔 것도 있다), 구현하려는 쪽은 **둘 다 읽어야 하는** 지점들이다.
 
 | 항목 | 초안 -02 | Anthropic 구현 | 성격 |
 | --- | --- | --- | --- |
@@ -190,7 +184,7 @@ Managed Agents 문서가 제시하는 검사는 열 개다. 문장은 짧지만,
 | 6 | `resource`가 이 고객이 쓸 수 있는 MCP 서버인지 | RFC 8707 |
 | 7 | `aud_tenant`를 쓰면 누락 거부, 계정 소유 확인 | PostHog은 프로젝트 URL을 여기 넣게 함 |
 | 8 | 호출자 정책 적용 — `iss`+`sub`(또는 `workspace`/`agent_id`) | **issuer만 검사하면 조직 전체 에이전트가 통과** |
-| 9 | `scope` 허용 여부, 없으면 기본 스코프 | |
+| 9 | `scope` 허용 여부, 없으면 기본 스코프 | 기본 스코프를 정해 두지 않았다면 요청을 거부하는 쪽이 안전 |
 | 10 | `jti` 재사용 거부 | 초안은 아직 선택 사항 |
 
 8번이 핵심이다. 문서 표현 그대로 "If you check only the issuer, every agent in the customer's organization can get access." WAG가 "에이전트별 최소 권한"을 내세우지만, 그 최소 권한은 **받는 쪽이 정책으로 구현해야** 나온다. 규격이 대신 해 주지 않는다.
@@ -216,7 +210,7 @@ grant type만으로는 WAG와 다른 JWT assertion 프로필을 구분할 수 �
 
 ## 8. 누가 진짜 지원하나
 
-발표문의 파트너 목록을 **상대편 문서로 확인되는지** 기준으로 다시 정렬했다. 결론부터 말하면, 확인되는 곳은 둘이다.
+발표문의 파트너 목록을 **상대편 문서로 확인되는지** 기준으로 다시 정렬했다. 발표문이 함께 든 파트너 가운데 상대편 공식 문서까지 확인되는 곳은 **PostHog 하나**이고, Defakto는 자사 블로그까지다. 수치나 구현 조건이 궁금한 곳이 바로 이 둘이다.
 
 | 대상 | 발표문 주장 | 확인한 근거 | 판정 |
 | --- | --- | --- | --- |
@@ -240,11 +234,11 @@ Datadog은 짚고 갈 만하다. Datadog 문서에는 이미 **Workload Identity
 - **잘못된 조직의 등록이 라우팅을 바꾼다.** 한 AS가 여러 조직을 서비스할 때 다른 조직이 만든 등록이 남의 에이전트를 자기 쪽으로 보낼 수 있다. 누가 등록할 수 있는지는 규격 범위 밖이다.
 - **오류 응답이 신뢰 목록을 흘린다.** §7의 `error_description`·`error_uri`가 "어떤 Provider를 신뢰하는지"를 인증되지 않은 제출자에게 알려 준다.
 
-WIMSE 메일링리스트에서는 이 지점이 정면으로 문제 제기됐다. 2026-12-03, Errol Seymour는 채택 반대 의견(C)을 내며 이렇게 적었다.
+WIMSE 메일링리스트에서는 이 지점이 정면으로 문제 제기됐다. 2026-12-03, Errol Seymour는 채택 보류 의견(C)을 내며 이렇게 적었다.
 
 > "By design draft-carleton-workload-authz-grant-02 creates an open loop token minting factory and there is no closed loop governance in place… a compromised or rogue agent is capable to request assertions from the Workload Identity Provider, which can mint unbounded new workload identities and exchange them for third party access tokens."
 
-의장 Justin Richer는 "거버넌스 질문은 프로토콜 질문과 직교한다"며, 신뢰 결정의 뿌리는 "issuer의 assertion을 받아들이느냐"에 있다고 답했다. 이 논쟁은 채택 콜이 끝나는 12-21 이후에도 이어질 것이다. `[사실]`
+의장 Justin Richer는 거버넌스 질문은 프로토콜 질문과 직교하며, 신뢰 결정의 뿌리는 "issuer의 assertion을 받아들이느냐"에 있다고 답했다. 이 논쟁은 채택 콜이 끝나는 12-21 이후에도 이어질 것이다. `[사실]`
 
 발표문 헤드라인의 "cut off a single agent"도 문서 기준으로는 조건부다. Claude Tag에서 문서화된 즉시 차단 단위는 **연결(connection)과 번들**이고, 에이전트 단위 차단은 받는 쪽 AS 정책(subject 거부)으로 구현해야 한다. Managed Agents에서는 credential 교체가 즉시 새 토큰을 강제하는 수단이다. 즉 "에이전트 하나만 끊는다"는 기능은 WAG 자체가 아니라 **받는 쪽 정책의 몫**이다. `[추론]`
 
@@ -281,7 +275,7 @@ WIMSE 메일링리스트에서는 이 지점이 정면으로 문제 제기됐다
 
 1. Anthropic. "Workload Authorization Grant is now available in beta." Claude changelog, Beta, 2026-12-08. <https://claude.com/changelog/workload-authorization-grant-beta> — 검증 대상 원문(체인지로그 묶음)
 2. Anthropic. "Workload Authorization Grant: an open standard for secure agent access." Claude resources, 2026-12-08. <https://claude.com/resources/articles/workload-authorization-grant> — 설계 의도·파트너 현황
-3. P. Carleton, Ed. (Anthropic), N. Steele (OpenAI), A. Parecki (Okta), A. Schwenk Schuster (Defakto Security), B. Campbell (Ping Identity). "Workload Authorization Grant." draft-carleton-workload-authz-grant-02, Informational, 2026-11-02, expires 2027-05-06. <https://datatracker.ietf.org/doc/html/draft-carleton-workload-authz-grant> · Datatracker: <https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/>
+3. P. Carleton, Ed. (Anthropic), N. Steele (OpenAI), A. Parecki (Okta), A. Schwenkschuster (Defakto Security), B. Campbell (Ping Identity). "Workload Authorization Grant." draft-carleton-workload-authz-grant-02, Informational, 2026-11-02, expires 2027-05-06. <https://datatracker.ietf.org/doc/html/draft-carleton-workload-authz-grant> · Datatracker: <https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/>
 4. IETF WIMSE WG. "[WIMSE] Workload Authorization Grant (WAG) Call for Adoption." Justin Richer, 2026-11-30, closes 2026-12-21. <https://mailarchive.ietf.org/arch/msg/wimse/BYeXPuOPvC_va_0l3Ihb412TtI4/>
 5. IETF WIMSE WG. "[WIMSE] Re: Workload Authorization Grant (WAG) Call for Adoption." Errol Seymour(반대 의견), Justin Richer(답변), 2026-12-03. <https://mailarchive.ietf.org/arch/msg/wimse/SBaPLcKCwsLpTdwczOC07f2cyN8/>
 6. A. Parecki, K. McGuinness, B. Campbell. "Identity Assertion JWT Authorization Grant." draft-ietf-oauth-identity-assertion-authz-grant-06, OAuth WG Document, 2026-10-31. <https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-assertion-authz-grant/>
