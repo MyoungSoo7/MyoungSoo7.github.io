@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "『저는 Grok이에요』라고 답한 로컬 모델 — 아카라이브 'Qwen4가 Grok을 증류했다' 주장 검증"
-date: 2026-12-14 19:40:00 +0900
+date: 2026-12-14 19:35:00 +0900
 categories: [ai, local-llm]
 tags: [qwen4, grok, distillation, self-identity, fact-check, local-llm, arca-live]
 ---
