@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-14T11:26:38Z",
- "scanned": 1798,
+ "generated": "2026-12-15T00:42:48Z",
+ "scanned": 1806,
  "failed": 0,
  "posts": [
   {
@@ -160,6 +160,12 @@
    "views": 4
   },
   {
+   "url": "/2026/08/09/bank-eai-mci-fep-jex-spring-architecture/",
+   "title": "은행 EAI·MCI·FEP의 역할과 현대화: 4대 은행 공개자료의 한계, JEX와 Spring의 설계 비교",
+   "date": "2026-08-09",
+   "views": 4
+  },
+  {
    "url": "/2026/08/11/tossbank-ml-data-pipeline-jd-analysis/",
    "title": "토스뱅크는 왜 ML Engineer(Data Pipeline)를 뽑는가 — 손익계산서로 역산한 JD",
    "date": "2026-08-11",
@@ -294,12 +300,6 @@
   {
    "url": "/2026/07/24/eval-harness-grader-types/",
    "title": "Eval Harness와 Grader 6종 — 무엇으로 채점할 것인가",
-   "date": "2026-07-24",
-   "views": 3
-  },
-  {
-   "url": "/2026/07/24/harness-spec-plan-done-criteria/",
-   "title": "하네스의 세 문서 — SPEC.md · PLAN.md · DONE_CRITERIA.md",
    "date": "2026-07-24",
    "views": 3
   }
