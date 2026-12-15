@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "데일리 AI·Kubernetes·프리랜서 브리핑 — 2026-12-16"
-date: 2026-12-16 08:30:00 +0900
+date: 2026-12-16 08:15:00 +0900
 categories: [AI, Kubernetes, Cloud, Freelance]
 tags: [AI, OpenAI, Anthropic, NVIDIA, Gemini, Decision-Model, Kubernetes, GKE, CISA, KEV, Python, MCP, Java, Spring]
 ---
