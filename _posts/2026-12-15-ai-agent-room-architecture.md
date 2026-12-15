@@ -41,7 +41,7 @@ tags: [AI에이전트, 멀티에이전트, 에이전트룸, Vercel, Cloudflare, 
 
 한 줄로 줄이면 이렇게 된다. **AI에게는 상태가 없고, 게시판이 상태다.** 그래서 "무엇을 누가 하고 있는지"를 모델의 기억이 아니라 `status` 컬럼에서 읽는다. 이 관점이 있으면 가이드의 5단계가 왜 그 순서인지가 자연스럽게 설명된다.
 
-![AI 공용 방 아키텍처 — 사람이 게시판(API 서버)에 지시를 남기면, 호출 주소가 있는 AI는 Push로, 주소가 없는 AI는 스크립트 게이트를 거친 Pull로 깨어난다. 게이트가 0건을 확인하면 모델은 아예 호출되지 않는다](/assets/images/2026-12-15-ai-room-push-pull.png)
+<p><a href="/assets/images/2026-12-15-ai-room-push-pull.png"><img src="/assets/images/2026-12-15-ai-room-push-pull.png" alt="AI 공용 방 아키텍처 — 사람이 게시판(API 서버)에 지시를 남기면, 호출 주소가 있는 AI는 Push로, 주소가 없는 AI는 스크립트 게이트를 거친 Pull로 깨어난다. 게이트가 0건을 확인하면 모델은 아예 호출되지 않는다"></a></p>
 
 ## 2. '부르면 오는 AI'와 '깨어 오는 AI' — 여기가 핵심이라는 말은 맞다
 
@@ -79,7 +79,7 @@ tags: [AI에이전트, 멀티에이전트, 에이전트룸, Vercel, Cloudflare, 
 
 가이드의 규칙 4줄은 "무엇을 하지 말라"는 목록이다. 그 목록이 실제로 작동하려면 **상태 전이**가 있어야 한다. 상태가 없으면 "자기 이름이 불린 일만 한다"는 규칙을 강제할 방법이 없다.
 
-![작업 생명주기 — 지시 등록 → open → claimed → 실행 → 보고 → 검수. 각 단계 옆에 어느 규칙이 여기서 작동하는지 적었다. 반려와 막힘은 이유를 적어 open으로 되돌린다](/assets/images/2026-12-15-ai-room-task-lifecycle.png)
+<p><a href="/assets/images/2026-12-15-ai-room-task-lifecycle.png"><img src="/assets/images/2026-12-15-ai-room-task-lifecycle.png" alt="작업 생명주기 — 지시 등록 → open → claimed → 실행 → 보고 → 검수. 각 단계 아래에 어느 규칙이 작동하는지 적었다. 반려와 막힘은 이유를 적어 open으로 되돌린다"></a></p>
 
 동시성은 생각보다 간단하게 끝난다. AI 둘이 같은 순간에 같은 일을 집는 문제는 **조건부 UPDATE 한 줄**로 막는다.
 
