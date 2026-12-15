@@ -355,5 +355,5 @@ Liu et al.(2023)은 멀티 문서 QA에서 **정답 문서의 위치만 바꿔**
 15. OpenAI. "Terms of Use." 발효 2026-01-01. <https://openai.com/policies/row-terms-of-use/> — "Use Output to develop models that compete with OpenAI" 금지
 16. Anthropic. "Commercial Terms of Service." 발효 2025-06-17. <https://www.anthropic.com/legal/commercial-terms> — D.4(a) 경쟁 제품·서비스 및 경쟁 AI 모델 학습 목적 접근 금지, B항 출력 소유
 17. Google. "Gemini API Additional Terms of Service." 발효 2026-03-23. <https://ai.google.dev/gemini-api/terms> — "You may not use the Services to develop models that compete with the Services"
-18. 이 블로그. "[CS300 #274] 대규모 언어 모델의 학습 과정 — 사전학습, 지시 조정, 선호 정렬." 2026-10-10. <{% post_url 2026-10-10-cs300-274-how-llms-are-trained %}> — 사전학습·SFT·정렬의 큰 지도
-19. 이 블로그. "보상 해킹(reward hacking)." 2026-09-27. <{% post_url 2026-09-27-reward-hacking-from-boat-race-to-coding-agents %}> — 보상 설계가 무너지는 방식
+18. 이 블로그. "[CS300 #274] 대규모 언어 모델의 학습 과정 — 사전학습, 지시 조정, 선호 정렬." 2026-10-10. [{% post_url 2026-10-10-cs300-274-how-llms-are-trained %}]({% post_url 2026-10-10-cs300-274-how-llms-are-trained %}) — 사전학습·SFT·정렬의 큰 지도
+19. 이 블로그. "보상 해킹(reward hacking)." 2026-09-27. [{% post_url 2026-09-27-reward-hacking-from-boat-race-to-coding-agents %}]({% post_url 2026-09-27-reward-hacking-from-boat-race-to-coding-agents %}) — 보상 설계가 무너지는 방식
