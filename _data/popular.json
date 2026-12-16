@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-15T00:42:48Z",
- "scanned": 1806,
+ "generated": "2026-12-16T00:42:42Z",
+ "scanned": 1814,
  "failed": 0,
  "posts": [
   {
@@ -28,15 +28,15 @@
    "views": 11
   },
   {
-   "url": "/2026/08/10/agent-skills-inventory/",
-   "title": "이 Mac의 Agent Skill 생태계 지도: Hermes·Claude·Codex·Leopard",
-   "date": "2026-08-10",
-   "views": 10
-  },
-  {
    "url": "/2026/10/15/network-administrator-cert-2026-2027-schedule-study/",
    "title": "네트워크관리사 2026~2027 시험 일정과 공부 방법 — 공식 공고 기준으로 정리",
    "date": "2026-10-15",
+   "views": 11
+  },
+  {
+   "url": "/2026/08/10/agent-skills-inventory/",
+   "title": "이 Mac의 Agent Skill 생태계 지도: Hermes·Claude·Codex·Leopard",
+   "date": "2026-08-10",
    "views": 10
   },
   {
@@ -226,6 +226,12 @@
    "views": 4
   },
   {
+   "url": "/2026/12/15/spring-batch-6-1-field-guide/",
+   "title": "Spring Batch 6.1 실무 지도 — resourceless가 기본값이 된 6.x에서 저장소·스킵·재시작·확장을 다시 고르는 법",
+   "date": "2026-12-15",
+   "views": 4
+  },
+  {
    "url": "/2026/05/03/auto-trading-system/",
    "title": "자동 주식매매 시스템 — KIS API + 이동평균선/RSI 전략",
    "date": "2026-05-03",
@@ -294,12 +300,6 @@
   {
    "url": "/2026/07/24/gajae-code-vs-ouroboros-harness/",
    "title": "두 하네스, 두 무게중심 — Gajae-Code의 하네스 요소 vs Claude Code Ouroboros 비교분석",
-   "date": "2026-07-24",
-   "views": 3
-  },
-  {
-   "url": "/2026/07/24/eval-harness-grader-types/",
-   "title": "Eval Harness와 Grader 6종 — 무엇으로 채점할 것인가",
    "date": "2026-07-24",
    "views": 3
   }
