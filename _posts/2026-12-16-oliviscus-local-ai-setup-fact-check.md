@@ -216,7 +216,7 @@ Magnitude(`magnitudedev/magnitude`)는 GPU·RAM·SSD에 걸쳐 모델을 나눠 
 | 시점 | 화면 내용 |
 | --- | --- |
 | 0–4초 | GitHub `magnitudedev/magnitude` 페이지. **"20.2k stars"**·1.7k forks, Apache-2.0. README에 "Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU". 16초 내내 `figlet -f ansi-shadow` 풍의 큰 "LOCAL AI" 배너 |
-| 4–8초 | 터미널: `curl -fsSL https://magnitude.dev/install.sh \| sh` → `Installing the Magnitude CLI / macOS · arm64` → **Magnitude CLI 0.3.33** 설치 완료. `magnitude serve &` → `Magnitude is ready. http://127.0.0.1:10100` |
+| 4–8초 | 터미널: `curl -fsSL https://magnitude.dev/install.sh` 설치 스크립트를 `sh`로 실행 → `Installing the Magnitude CLI / macOS · arm64` → **Magnitude CLI 0.3.33** 설치 완료. `magnitude serve &` → `Magnitude is ready. http://127.0.0.1:10100` |
 | 7–8초 | `magnitude hardware` → **Mac mini M5 Pro / macOS · ARM64 / 48 GB unified memory · Metal / GPU acceleration · in use** |
 | 8–11초 | `magnitude models pull Qwen4-35B-A3B` → `magnitudedev/Qwen4-35B-A3B-GGUF:NVFP4` 파일 4개(**NVFP4 22.1GB + 21.8GB, DFlash2-BF16 drafter 0.8GB, mmproj-BF16 vision 0.9GB = 45.6GB**) 100% 다운로드 → `magnitude models load Qwen4-35B-A3B`: 35B total · 3B active · 256 experts, GPU shared layers+hot experts OK, RAM next tier OK, SSD the rest read-only OK |
 | 11–14초 | `magnitude connections connect hermes` → `Connected hermes to Magnitude.` → **`networksetup -setairportpower en1 off`** → "wi-fi is off. nothing leaves this machine." 화면 가득 **OFFLINE** 배너 |
