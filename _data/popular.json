@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20T00:42:44Z",
- "scanned": 1827,
+ "generated": "2026-12-21T00:42:45Z",
+ "scanned": 1829,
  "failed": 0,
  "posts": [
   {
@@ -10,15 +10,15 @@
    "views": 27
   },
   {
-   "url": "/2026/08/23/polysona-code-review/",
-   "title": "Polysona 코드 리뷰 — 프롬프트는 진짜인데, 대시보드 점수는 해시였다",
-   "date": "2026-08-23",
-   "views": 13
-  },
-  {
    "url": "/2026/10/15/network-administrator-cert-2026-2027-schedule-study/",
    "title": "네트워크관리사 2026~2027 시험 일정과 공부 방법 — 공식 공고 기준으로 정리",
    "date": "2026-10-15",
+   "views": 14
+  },
+  {
+   "url": "/2026/08/23/polysona-code-review/",
+   "title": "Polysona 코드 리뷰 — 프롬프트는 진짜인데, 대시보드 점수는 해시였다",
+   "date": "2026-08-23",
    "views": 13
   },
   {
@@ -136,6 +136,12 @@
    "views": 5
   },
   {
+   "url": "/2026/12/15/ai-agent-dashboard-guide/",
+   "title": "AI 에이전트 비서실 대시보드 — 채팅창 여섯 개를 한 장으로 바꾼 설계와 사용법",
+   "date": "2026-12-15",
+   "views": 5
+  },
+  {
    "url": "/2026/07/11/agent-self-improvement-registry-acp-harness/",
    "title": "스스로 나아지는 에이전트 — *Registry · ACP · Harness* 세 기둥 과 되먹임 루프",
    "date": "2026-07-11",
@@ -223,12 +229,6 @@
    "url": "/2026/11/18/lauren-tan-all-code-is-slop-checks-over-comments/",
    "title": "한 달에 PR 1만 개, 그런데 쓰레기 코드는 없다 — Lauren Tan 「All Code Is Slop (Except Mine)」 요약",
    "date": "2026-11-18",
-   "views": 4
-  },
-  {
-   "url": "/2026/12/15/ai-agent-dashboard-guide/",
-   "title": "AI 에이전트 비서실 대시보드 — 채팅창 여섯 개를 한 장으로 바꾼 설계와 사용법",
-   "date": "2026-12-15",
    "views": 4
   },
   {
