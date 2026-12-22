@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-21T00:42:45Z",
- "scanned": 1829,
+ "generated": "2026-12-22T00:42:45Z",
+ "scanned": 1830,
  "failed": 0,
  "posts": [
   {
@@ -76,6 +76,12 @@
    "views": 7
   },
   {
+   "url": "/2026/12/15/ai-agent-dashboard-guide/",
+   "title": "AI 에이전트 비서실 대시보드 — 채팅창 여섯 개를 한 장으로 바꾼 설계와 사용법",
+   "date": "2026-12-15",
+   "views": 7
+  },
+  {
    "url": "/2026/08/10/job-platforms-comparison/",
    "title": "잡코리아·사람인·원티드·리멤버 비교: 채용 플랫폼의 전략과 인재 생태계",
    "date": "2026-08-10",
@@ -133,12 +139,6 @@
    "url": "/2026/10/04/n8n-auto-guide-intro/",
    "title": "무료 n8n 자동화 가이드 소개 — 10장 78쪽, 깃허브와 위키독스로 공개",
    "date": "2026-10-04",
-   "views": 5
-  },
-  {
-   "url": "/2026/12/15/ai-agent-dashboard-guide/",
-   "title": "AI 에이전트 비서실 대시보드 — 채팅창 여섯 개를 한 장으로 바꾼 설계와 사용법",
-   "date": "2026-12-15",
    "views": 5
   },
   {
