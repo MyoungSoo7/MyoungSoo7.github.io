@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Anthropic 'Rattle' 1차 분석 — Rust 닮은 '끝에서 끝까지 검증' 언어, 리포·문서로 확인한 보장과 신뢰 기반 / 그리고 GitHub 최다 반응 PR #27 'No Thanks'의 속내"
-date: 2026-12-23 18:10:00 +0900
+date: 2026-12-23 17:30:00 +0900
 categories: [AI, Engineering]
 tags: [Anthropic, Rattle, AnTT, Rust, Lean, formal-verification, dependent-types, x86-model, agent-skills, Apache-2.0, MITNC, No-Thanks, GitHub, open-source, 리서치프리뷰, 검증언어, 검증]
 ---
